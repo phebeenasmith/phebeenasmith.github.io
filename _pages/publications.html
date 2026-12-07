@@ -5,82 +5,196 @@ permalink: /publications/
 author_profile: true
 ---
 
+<style>
+  .rs-link-pill {
+    display: inline-block;
+    padding: 6px 14px;
+    background: #fbf3ee;
+    border: 1px solid #ecd3c6;
+    border-radius: 999px;
+    color: #52adc8;
+    font-size: 0.9em;
+    text-decoration: none;
+  }
+  .rs-link-pill:hover { background: #f6e6dc; text-decoration: underline; }
+
+  .rs-heading {
+    color: #A64B2A;
+    font-size: 1.15em;
+    margin: 1.6em 0 0.6em;
+  }
+
+  .rs-panel {
+    background: #fbf6f2;
+    border: 1px solid #efe0d6;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 0 0 12px;
+  }
+  .rs-title {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1em;
+  }
+  .rs-coauthor {
+    margin: 2px 0 0;
+    font-style: italic;
+    font-size: 0.9em;
+    color: #666;
+  }
+
+  .rs-panel details { margin-top: 8px; }
+  .rs-panel summary {
+    cursor: pointer;
+    color: #A64B2A;
+    font-size: 0.9em;
+    font-weight: 600;
+    list-style: none;
+  }
+  .rs-panel summary::-webkit-details-marker { display: none; }
+  .rs-panel summary::before {
+    content: "\25B8";
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 0.8em;
+    transition: transform 0.15s ease;
+  }
+  .rs-panel details[open] > summary::before { transform: rotate(90deg); }
+
+  .rs-panel details > p {
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    background: #ffffff;
+    border-radius: 8px;
+    font-size: 0.93em;
+    line-height: 1.55;
+  }
+
+  .rs-links {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9em;
+  }
+  .rs-links li { margin: 2px 0; }
+</style>
+
 <p>
-  <a href="{{ '/files/Research_Statement.pdf' | relative_url }}"
-     style="color: #52adc8;">
+  <a class="rs-link-pill" href="{{ '/files/Research_Statement.pdf' | relative_url }}">
     Research Statement (PDF)
   </a>
 </p>
 
 
-<h2 style="color: #A64B2A;">Job Market Paper</h2>
+<h2 class="rs-heading">Job Market Paper</h2>
 
-<p>
-  <strong>College Financial Aid and Labor Market Search</strong>
-</p>
+<div class="rs-panel">
+  <p class="rs-title">College Financial Aid Composition and Search Behavior</p>
 
-<ul>
-  <li>
-    <details>
-      <summary style="cursor: pointer; color: #52adc8; text-decoration: underline;">
-        Abstract
-      </summary>
-      <p>
-        A quantitative overlapping-generations model with directed job
-        search is developed to study how the composition of college
-        financing shapes graduates' labor market outcomes. In my model,
-        college can be financed by grants, loans, family transfers, or
-        earnings, and graduates with more debt search for shorter periods
-        and accept lower-paying jobs. Using NLSY97 data, I document that
-        graduates with more student debt spend less time without work
-        after college and earn lower wages, consistent with this mechanism.
-        Expanding federal loan limits raises enrollment but increases
-        graduate debt, shortening job search and lowering wages. In
-        contrast, expanding grants allows graduates to search longer and
-        secure higher-paying jobs, suggesting that grant-based aid
-        improves labor market efficiency.
-      </p>
-    </details>
-  </li>
+  <details>
+    <summary>Abstract</summary>
+    <p>
+      This paper examines how much graduates' job search responses to
+      their financial positions matter for the effects of expanding
+      college grants or student loan limits. Using the National
+      Longitudinal Survey of Youth 1997, I document that higher student
+      borrowing is associated with fewer weeks of nonemployment, shorter
+      nonemployment spells, and lower wages during the five years after
+      college exit. To study this connection, I develop a quantitative
+      overlapping-generations model of college financing with directed
+      labor market search. College can be financed through federal and
+      private grants, federal student loans, family transfers, and
+      earnings. Both grant and loan-limit expansions increase college
+      enrollment, but they have different consequences after graduation.
+      Grant expansion raises graduates' assets and leads them to target
+      higher-paying jobs with lower job-finding probabilities.
+      Loan-limit expansion lowers graduates' net assets and leads them to
+      target lower-paying jobs with higher job-finding probabilities.
+      When graduates cannot adjust their search to their assets during
+      the first five years after graduation, these labor market effects
+      largely disappear, while enrollment continues to rise. The results
+      show that how graduates adjust their search to their financial
+      positions is an important channel through which college financing
+      affects their labor market outcomes after graduation.
+    </p>
+  </details>
 
-  <li>
-  <a href="{{ '/files/Job_Market_Paper_Phebeena_Smith.pdf' | relative_url }}">
-    Full Paper (PDF)
-  </a>
-</li>
-</ul>
+  <ul class="rs-links">
+    <li>
+      <a href="{{ '/files/Job_Market_Paper_Phebeena_Smith.pdf' | relative_url }}">
+        Full Paper (PDF)
+      </a>
+    </li>
+  </ul>
+</div>
 
-<hr>
 
-<h2 style="color: #A64B2A;">Work in Progress</h2>
+<h2 class="rs-heading">Work in Progress</h2>
 
-<p>
-  <strong>Labor Market Frictions and College Enrolment</strong>
-</p>
+<div class="rs-panel">
+  <p class="rs-title">Labor Market Frictions and College Enrolment</p>
 
-<!--
-To add slides after uploading the PDF, remove the surrounding
-comment markers and replace YOUR-SLIDES-FILENAME.pdf below.
+  <details>
+    <summary>Description</summary>
+    <p>
+      I develop a directed search model with endogenous college choice
+      to study why tertiary enrollment has grown more slowly in
+      developing economies, where formal job creation lags, than in
+      advanced economies. When graduate vacancies are costly to post,
+      graduates find jobs less often and education subsidies deliver
+      only about half the enrollment gain, suggesting that labor market
+      reforms should accompany education expansion.
+    </p>
+  </details>
 
-<ul>
-  <li>
-    <a href="{{ '/files/YOUR-SLIDES-FILENAME.pdf' | relative_url }}">
-      Slides
-    </a>
-  </li>
-</ul>
--->
+  <!--
+  To add slides after uploading the PDF, remove these comment markers
+  and replace YOUR-SLIDES-FILENAME.pdf.
 
-<p>
-  <strong>The Structure of Spillovers in Neighborhood Sorting</strong>
-  <em>(with Angela Zheng)</em>
-</p>
+  <ul class="rs-links">
+    <li>
+      <a href="{{ '/files/YOUR-SLIDES-FILENAME.pdf' | relative_url }}">Slides</a>
+    </li>
+  </ul>
+  -->
+</div>
 
-<!-- Add the slides link for this paper here once uploaded. -->
+<div class="rs-panel">
+  <p class="rs-title">The Structure of Spillovers in Neighbourhood Sorting</p>
+  <p class="rs-coauthor">with Angela Zheng</p>
 
-<p>
-  <strong>Immigrant Labor Market Integration in Canada</strong>
-  <em>(with Kritagya Dhanda)</em>
-</p>
+  <details>
+    <summary>Description</summary>
+    <p>
+      We study how the design of policies to improve intergenerational
+      mobility depends on the structure of neighbourhood spillovers. We
+      build a heterogeneous-agent model in which families choose
+      neighbourhoods, invest in their children's education, save, and
+      make transfers, and in which children's human capital depends on
+      both the ability and the human capital of their neighbours. We
+      discipline alternative spillover specifications with evidence from
+      the peer-effects literature.
+    </p>
+  </details>
 
-<!-- Add the slides link for this paper here once uploaded. -->
+  <!-- Add the slides link for this paper here once uploaded. -->
+</div>
+
+<div class="rs-panel">
+  <p class="rs-title">Immigrant Labor Market Integration in Canada</p>
+  <p class="rs-coauthor">with Kritagya Dhanda</p>
+
+  <details>
+    <summary>Description</summary>
+    <p>
+      We develop a directed search model in which tertiary-educated
+      economic immigrants choose whether to acquire Canadian credentials
+      or search for work with foreign credentials. Canadian credentials
+      raise the value of a match, affecting both earnings and the
+      probability of finding a job. We will discipline the model using
+      LSIC data at six months, two years, and four years after landing.
+    </p>
+  </details>
+
+  <!-- Add the slides link for this paper here once uploaded. -->
+</div>
