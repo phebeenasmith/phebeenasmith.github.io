@@ -6,136 +6,292 @@ author_profile: true
 ---
 
 <style>
-  .rs-link-pill {
+  /* Main page title */
+  .page__title {
+    color: #000000 !important;
+  }
+
+  /* Comfortable width for the introduction and panels */
+  .research-intro,
+  .research-section {
+    box-sizing: border-box;
+    width: calc(100% - 24px);
+    max-width: 760px;
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .research-intro {
+    margin-top: 0;
+    margin-bottom: 18px;
+  }
+
+  /* Research Statement button */
+  a.research-file-link.research-statement-link {
     display: inline-block;
-    padding: 6px 14px;
-    background: #fbf3ee;
-    border: 1px solid #ecd3c6;
-    border-radius: 999px;
+    padding: 6px 12px;
+    border: 1px solid #EADBD2;
+    border-radius: 7px;
+    background: #FFFFFF;
     color: #52adc8;
     font-size: 0.9em;
+    font-weight: 500;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease;
+  }
+
+  a.research-file-link.research-statement-link:hover {
+    border-color: #A64B2A;
+    background: #FCF8F5;
     text-decoration: none;
   }
-  .rs-link-pill:hover { background: #f6e6dc; text-decoration: underline; }
 
-  .rs-heading {
-    color: #A64B2A;
-    font-size: 1.15em;
-    margin: 1.6em 0 0.6em;
+  a.research-file-link.research-statement-link:focus-visible {
+    outline: 2px solid #A64B2A;
+    outline-offset: 3px;
   }
 
-  .rs-panel {
-    background: #fbf6f2;
-    border: 1px solid #efe0d6;
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin: 0 0 12px;
-  }
-  .rs-title {
-    margin: 0;
-    font-weight: 700;
-    font-size: 1em;
-  }
-  .rs-coauthor {
-    margin: 2px 0 0;
-    font-style: italic;
-    font-size: 0.9em;
-    color: #666;
-  }
-
-  .rs-panel details { margin-top: 8px; }
-  .rs-panel summary {
-    cursor: pointer;
-    color: #A64B2A;
-    font-size: 0.9em;
-    font-weight: 600;
-    list-style: none;
-  }
-  .rs-panel summary::-webkit-details-marker { display: none; }
-  .rs-panel summary::before {
-    content: "\25B8";
-    display: inline-block;
-    margin-right: 6px;
-    font-size: 0.8em;
-    transition: transform 0.15s ease;
-  }
-  .rs-panel details[open] > summary::before { transform: rotate(90deg); }
-
-  .rs-panel details > p {
-    margin: 8px 0 0;
-    padding: 10px 12px;
-    background: #ffffff;
-    border-radius: 8px;
-    font-size: 0.93em;
-    line-height: 1.55;
-  }
-
-  .rs-links {
-    margin: 10px 0 0;
+  /* Compact expandable panels */
+  .research-section {
+    margin-top: 0;
+    margin-bottom: 10px;
     padding: 0;
-    list-style: none;
-    font-size: 0.9em;
+    border: 1px solid #EADBD2;
+    border-radius: 8px;
+    background: #FCF8F5;
+    box-shadow: none;
   }
-  .rs-links li { margin: 2px 0; }
+
+  .research-section > summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    list-style: none;
+    color: #A64B2A;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+  }
+
+  .research-section > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .research-section > summary::marker {
+    content: "";
+  }
+
+  /* Small custom chevrons */
+  .research-section > summary::before {
+    content: "";
+    display: inline-block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.18s ease;
+  }
+
+  .research-section[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  .research-section > summary:hover {
+    background: #F5EBE4;
+  }
+
+  .research-section > summary:focus-visible {
+    outline: 2px solid #A64B2A;
+    outline-offset: -4px;
+  }
+
+  .research-section[open] > summary {
+    border-radius: 8px 8px 0 0;
+  }
+
+  /* Expanded content */
+  .research-section-content {
+    padding: 6px 18px 18px;
+    color: #494E52;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  .research-section-content > :first-child {
+    margin-top: 0;
+  }
+
+  .research-section-content > :last-child {
+    margin-bottom: 0;
+  }
+
+  /* Paper titles */
+  .research-section-content .research-paper-title {
+    margin-top: 1.5em;
+    margin-bottom: 0.3em;
+    color: #A64B2A;
+    font-size: 1.05em;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .research-section-content > .research-paper-title:first-child {
+    margin-top: 0;
+  }
+
+  .research-coauthor {
+    margin: 0 0 0.5em;
+    color: #A64B2A;
+  }
+
+  a.research-file-link {
+    color: #52adc8;
+  }
+
+  /* Inline toggle buttons */
+  button.research-inline-toggle,
+  button.research-inline-toggle:hover,
+  button.research-inline-toggle:focus {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #52adc8;
+    font: inherit;
+    text-transform: none;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  button.research-inline-toggle:focus-visible {
+    outline: 2px solid #52adc8;
+    outline-offset: 3px;
+  }
+
+  .research-panel[hidden] {
+    display: none !important;
+  }
+
+  .research-panel {
+    margin-bottom: 1em;
+  }
+
+  @media (max-width: 600px) {
+    .research-intro,
+    .research-section {
+      width: 100%;
+    }
+
+    .research-section > summary {
+      gap: 10px;
+      padding: 11px 14px;
+      font-size: 19px;
+    }
+
+    .research-section-content {
+      padding: 6px 14px 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .research-section > summary,
+    .research-section > summary::before,
+    a.research-file-link.research-statement-link {
+      transition: none;
+    }
+  }
 </style>
 
-<p>
-  <a class="rs-link-pill" href="{{ '/files/Research_Statement.pdf' | relative_url }}">
+<div class="research-intro">
+  <a class="research-file-link research-statement-link"
+     href="{{ '/files/Research_Statement.pdf' | relative_url }}">
     Research Statement (PDF)
   </a>
-</p>
-
-
-<h2 class="rs-heading">Job Market Paper</h2>
-
-<div class="rs-panel">
-  <p class="rs-title">College Financial Aid Composition and Search Behavior</p>
-
-  <details>
-    <summary>Abstract</summary>
-    <p>
-      This paper examines how much graduates' job search responses to
-      their financial positions matter for the effects of expanding
-      college grants or student loan limits. Using the National
-      Longitudinal Survey of Youth 1997, I document that higher student
-      borrowing is associated with fewer weeks of nonemployment, shorter
-      nonemployment spells, and lower wages during the five years after
-      college exit. To study this connection, I develop a quantitative
-      overlapping-generations model of college financing with directed
-      labor market search. College can be financed through federal and
-      private grants, federal student loans, family transfers, and
-      earnings. Both grant and loan-limit expansions increase college
-      enrollment, but they have different consequences after graduation.
-      Grant expansion raises graduates' assets and leads them to target
-      higher-paying jobs with lower job-finding probabilities.
-      Loan-limit expansion lowers graduates' net assets and leads them to
-      target lower-paying jobs with higher job-finding probabilities.
-      When graduates cannot adjust their search to their assets during
-      the first five years after graduation, these labor market effects
-      largely disappear, while enrollment continues to rise. The results
-      show that how graduates adjust their search to their financial
-      positions is an important channel through which college financing
-      affects their labor market outcomes after graduation.
-    </p>
-  </details>
-
-  <ul class="rs-links">
-    <li>
-      <a href="{{ '/files/Job_Market_Paper_Phebeena_Smith.pdf' | relative_url }}">
-        Full Paper (PDF)
-      </a>
-    </li>
-  </ul>
 </div>
 
+<details class="research-section">
+  <summary>Job Market Paper</summary>
 
-<h2 class="rs-heading">Work in Progress</h2>
+  <div class="research-section-content">
 
-<div class="rs-panel">
-  <p class="rs-title">Labor Market Frictions and College Enrolment</p>
+    <h3 class="research-paper-title">
+      College Financial Aid Composition and Search Behavior
+    </h3>
 
-  <details>
-    <summary>Description</summary>
+    <p>
+      <button type="button"
+              class="research-inline-toggle"
+              aria-expanded="false"
+              aria-controls="jmp-abstract"
+              onclick="toggleResearchPanel(this)">
+        Abstract
+      </button>
+
+      <span aria-hidden="true"> | </span>
+
+      <a class="research-file-link"
+         href="{{ '/files/Job_Market_Paper_Phebeena_Smith.pdf' | relative_url }}">
+        Full Paper (PDF)
+      </a>
+    </p>
+
+    <div id="jmp-abstract"
+         class="research-panel"
+         hidden>
+      <p>
+        This paper examines how much graduates' job search responses to
+        their financial positions matter for the effects of expanding
+        college grants or student loan limits. Using the National
+        Longitudinal Survey of Youth 1997, I document that higher
+        student borrowing is associated with fewer weeks of
+        nonemployment, shorter nonemployment spells, and lower wages
+        during the five years after college exit. To study this
+        connection, I develop a quantitative overlapping-generations
+        model of college financing with directed labor market search.
+        College can be financed through federal and private grants,
+        federal student loans, family transfers, and earnings. Both
+        grant and loan-limit expansions increase college enrollment,
+        but they have different consequences after graduation. Grant
+        expansion raises graduates' assets and leads them to target
+        higher-paying jobs with lower job-finding probabilities.
+        Loan-limit expansion lowers graduates' net assets and leads
+        them to target lower-paying jobs with higher job-finding
+        probabilities. When graduates cannot adjust their search to
+        their assets during the first five years after graduation,
+        these labor market effects largely disappear, while enrollment
+        continues to rise. The results show that how graduates adjust
+        their search to their financial positions is an important
+        channel through which college financing affects their labor
+        market outcomes after graduation.
+      </p>
+    </div>
+
+  </div>
+</details>
+
+<details class="research-section">
+  <summary>Work in Progress</summary>
+
+  <div class="research-section-content">
+
+    <h3 class="research-paper-title">
+      Labor Market Frictions and College Enrolment
+    </h3>
+
     <p>
       I develop a directed search model with endogenous college choice
       to study why tertiary enrollment has grown more slowly in
@@ -145,26 +301,25 @@ author_profile: true
       only about half the enrollment gain, suggesting that labor market
       reforms should accompany education expansion.
     </p>
-  </details>
 
-  <!--
-  To add slides after uploading the PDF, remove these comment markers
-  and replace YOUR-SLIDES-FILENAME.pdf.
+    <!--
+    To add slides after uploading the PDF, remove these comment markers
+    and replace YOUR-SLIDES-FILENAME.pdf.
 
-  <ul class="rs-links">
-    <li>
-      <a href="{{ '/files/YOUR-SLIDES-FILENAME.pdf' | relative_url }}">Slides</a>
-    </li>
-  </ul>
-  -->
-</div>
+    <p>
+      <a class="research-file-link"
+         href="{{ '/files/YOUR-SLIDES-FILENAME.pdf' | relative_url }}">
+        Slides
+      </a>
+    </p>
+    -->
 
-<div class="rs-panel">
-  <p class="rs-title">The Structure of Spillovers in Neighbourhood Sorting</p>
-  <p class="rs-coauthor">with Angela Zheng</p>
+    <h3 class="research-paper-title">
+      The Structure of Spillovers in Neighbourhood Sorting
+    </h3>
 
-  <details>
-    <summary>Description</summary>
+    <p class="research-coauthor"><em>with Angela Zheng</em></p>
+
     <p>
       We study how the design of policies to improve intergenerational
       mobility depends on the structure of neighbourhood spillovers. We
@@ -172,29 +327,45 @@ author_profile: true
       neighbourhoods, invest in their children's education, save, and
       make transfers, and in which children's human capital depends on
       both the ability and the human capital of their neighbours. We
-      discipline alternative spillover specifications with evidence from
-      the peer-effects literature.
+      discipline alternative spillover specifications with evidence
+      from the peer-effects literature.
     </p>
-  </details>
 
-  <!-- Add the slides link for this paper here once uploaded. -->
-</div>
+    <!-- Add the slides link for this paper here once uploaded. -->
 
-<div class="rs-panel">
-  <p class="rs-title">Immigrant Labor Market Integration in Canada</p>
-  <p class="rs-coauthor">with Kritagya Dhanda</p>
+    <h3 class="research-paper-title">
+      Immigrant Labor Market Integration in Canada
+    </h3>
 
-  <details>
-    <summary>Description</summary>
+    <p class="research-coauthor"><em>with Kritagya Dhanda</em></p>
+
     <p>
       We develop a directed search model in which tertiary-educated
-      economic immigrants choose whether to acquire Canadian credentials
-      or search for work with foreign credentials. Canadian credentials
-      raise the value of a match, affecting both earnings and the
-      probability of finding a job. We will discipline the model using
-      LSIC data at six months, two years, and four years after landing.
+      economic immigrants choose whether to acquire Canadian
+      credentials or search for work with foreign credentials. Canadian
+      credentials raise the value of a match, affecting both earnings
+      and the probability of finding a job. We will discipline the
+      model using LSIC data at six months, two years, and four years
+      after landing.
     </p>
-  </details>
 
-  <!-- Add the slides link for this paper here once uploaded. -->
-</div>
+    <!-- Add the slides link for this paper here once uploaded. -->
+
+  </div>
+</details>
+
+<script>
+  function toggleResearchPanel(button) {
+    var panelId = button.getAttribute("aria-controls");
+    var panel = document.getElementById(panelId);
+
+    if (!panel) {
+      return;
+    }
+
+    var expanded = button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute("aria-expanded", String(!expanded));
+    panel.hidden = expanded;
+  }
+</script>
