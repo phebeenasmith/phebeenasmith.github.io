@@ -12,9 +12,8 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Phebeena Smith"
 title_separator          : "-"
 name                     : &name "Phebeena Smith"
-description              : &description "Ph.D. Candidate in Economics at McMaster University"   # Update this with a general description of your site, this is the default if not overridden by a page
-url                      : https://phebeenasmith.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
-                                                           # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
+description              : &description "Phebeena Smith is a Ph.D. Candidate in Economics at McMaster University. Her research focuses on macroeconomics, labor market frictions, education policy, college financial aid, and intergenerational mobility."   # Update this with a general description of your site, this is the default if not overridden by a page
+url                      : https://phebeenasmith.github.io 
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "phebeenasmith/phebeenasmith.github.io"
 
@@ -26,10 +25,10 @@ author:
   avatar           : "https://raw.githubusercontent.com/phebeenasmith/phebeenasmith.github.io/master/files/Phebeena-Smith-Headshot.jpg"
   name             : "Phebeena Smith"
   pronouns         : # example: "she/her"  
-  bio              : #"Ph.D. Candidate in Economics at McMaster University"
+  bio              : "Ph.D. Candidate in Economics at McMaster University"
   location         : "Toronto, ON, Canada"
   employer         : "McMaster University"
-  uri              : # URL
+  uri              : "https://phebeenasmith.github.io"
   email            : "smithp54@mcmaster.ca" 
 
   # Academic websites
@@ -143,15 +142,16 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Social media default site image
-og_description           :  # Social media default site image description
+og_image                 :  "files/Phebeena-Smith-Headshot.jpg"
+og_description           :  "Phebeena Smith | Economics Ph.D. Candidate at McMaster University. Research in macroeconomics, labor economics, education policy, and financial aid."
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
-  type                   : # Person or Organization (defaults to Person)
-  name                   : # If the user or organization name differs from the site's name
-  links: # An array of links to social media profiles
-
+ type                   : "Person"
+  name                   : "Phebeena Smith"
+  links:
+    - "https://phebeenasmith.github.io"
+    - "https://www.linkedin.com/in/phebeena-smith-535537323/"
 
 # Analytics
 analytics:
